@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>ASL Gloss Generator</title>
+
+    <!-- External styles -->
+    <link rel="stylesheet" href="../../css/globals.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="generating-sign">
+      <img class="rectangle" src="img/rectangle-13.svg" />
+      <div class="text-wrapper">Open Settings</div>
+      <img class="image" 
+           id="video-area"
+           src="../../assets/image 1.png"
+           alt="Video placeholder" 
+      />
+
+      <!-- 🧠 Translation Section (simplified) -->
+      <button id="start-gloss-btn">Start Gloss</button>
+      <div id="gloss-box" placeholder="Your ASL gloss will appear here..."></div>
+
+      <!-- Other Figma-exported UI elements (unchanged) -->
+      <div class="bottom-nav-bar">
+        <div class="tabler-language"></div>
+        <img class="vector" src="" />
+        <img class="mdi-account" src="img/mdi-account.svg" />
+      </div>
+
+      <div class="rectangle-2"></div>
+      <img class="grommet-icons-link" src="../../assets/grommet-icons_link-next.svg" />
+      <div class="frame">
+        <div class="tutorial-text">
+          <div class="welcome-try-saying">Adjust speed above.</div>
+        </div>
+      </div>
+
+      <img class="material-symbols" src="../../assets/material-symbols_speed-2x.svg" />
+      <img class="img" src="../../assets/material-symbols_speed-1-2.svg" />
+    </div>
+
+    <!-- JS connector -->
+    <script src="../../js/gloss.js"></script>
+  </body>
+</html>

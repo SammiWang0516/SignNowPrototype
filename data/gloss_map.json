@@ -1,0 +1,13 @@
+{
+  "HELLO": "/Users/sammiwang/Desktop/TIJ/SLT_root/SignNowPrototype/data/video/Hello.mp4",
+  "MY": "/Users/sammiwang/Desktop/TIJ/SLT_root/SignNowPrototype/data/video/Chocolate.mp4",
+  "NAME": "https://example.com/videos/NAME.mp4",
+  "IS": "https://example.com/videos/IS.mp4",
+  "SAM": "https://example.com/videos/SAM.mp4",
+
+  "HOW": "https://example.com/videos/HOW.mp4",
+  "YOU": "https://example.com/videos/YOU.mp4",
+  "THANK": "https://example.com/videos/THANK.mp4",
+  "GOOD": "https://example.com/videos/GOOD.mp4",
+  "MORNING": "https://example.com/videos/MORNING.mp4"
+}

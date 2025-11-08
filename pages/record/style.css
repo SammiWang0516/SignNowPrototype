@@ -1,0 +1,246 @@
+.sign-in {
+    width: 375px;
+    height: 800px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sign-in .group {
+    margin-left: -20px;
+    width: 414px;
+    height: 76.5px;
+    position: relative;
+    margin-top: -5px;
+}
+
+.sign-in .frame {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 414px;
+    height: 67px;
+    background-color: #e1f0fee6;
+}
+
+.sign-in .material-symbols {
+    position: absolute;
+    top: 0;
+    left: 318px;
+    width: 77px;
+    height: 76px;
+    display: flex;
+}
+
+.sign-in .vector {
+    margin-top: 25px;
+    width: 33px;
+    height: 26px;
+    margin-left: 22px;
+}
+
+.sign-in .sign-now-PNG-no {
+    position: absolute;
+    top: 9px;
+    left: 38px;
+    width: 107px;
+    height: 59px;
+    aspect-ratio: 1.81;
+    object-fit: cover;
+}
+
+.sign-in .audio-to-ASL-in-an {
+    margin-left: 42px;
+    width: 251px;
+    height: 86px;
+    margin-top: 106.5px;
+    font-family: var(--heading-h3-extra-bold-font-family);
+    font-weight: var(--heading-h3-extra-bold-font-weight);
+    color: transparent;
+    font-size: var(--heading-h3-extra-bold-font-size);
+    letter-spacing: var(--heading-h3-extra-bold-letter-spacing);
+    line-height: var(--heading-h3-extra-bold-line-height);
+    font-style: var(--heading-h3-extra-bold-font-style);
+}
+
+.sign-in .text-wrapper {
+    color: #000000;
+    font-family: var(--heading-h3-extra-bold-font-family);
+    font-style: var(--heading-h3-extra-bold-font-style);
+    font-weight: var(--heading-h3-extra-bold-font-weight);
+    letter-spacing: var(--heading-h3-extra-bold-letter-spacing);
+    line-height: var(--heading-h3-extra-bold-line-height);
+    font-size: var(--heading-h3-extra-bold-font-size);
+}
+
+.sign-in .span {
+    font-family: var(--heading-h3-extra-bold-font-family);
+    font-weight: var(--heading-h3-extra-bold-font-weight);
+    color: #4285f4;
+    font-style: var(--heading-h3-extra-bold-font-style);
+    letter-spacing: var(--heading-h3-extra-bold-letter-spacing);
+    line-height: var(--heading-h3-extra-bold-line-height);
+    font-size: var(--heading-h3-extra-bold-font-size);
+}
+
+.sign-in .blue-box {
+    margin-left: 26px;
+    width: 322px;
+    height: 213px;
+    position: relative;
+    margin-top: 14px;
+}
+
+.blue-box:hover {
+  transform: scale(1.02);                                   /* subtle zoom effect on hover */
+  cursor: url("../../assets/mouse-cursor.jpg"), pointer;    /* optional custom cursor image */
+}
+
+.stop-button {
+  margin-top: 20px;
+  padding: 10px 10px;
+  background-color: #ff5555;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sign-in .rectangle {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 302px;
+    height: 181px;
+    background-color: #e1f0fee6;
+    border-radius: 20px;
+    border: 0px none;
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.sign-in .ellipse {
+    position: absolute;
+    top: 34px;
+    left: 122px;
+    width: 69px;
+    height: 66px;
+    background-color: #cbd4f487;
+    border-radius: 34.5px / 33px;
+    box-shadow: 0px 4px 4px #00000040;
+}
+
+.sign-in .img {
+    position: absolute;
+    top: 46px;
+    left: 137px;
+    width: 39px;
+    height: 48px;
+}
+
+.sign-in .div {
+    position: absolute;
+    top: 105px;
+    left: 95px;
+    font-family: "Noto Sans-ExtraBold", Helvetica;
+    font-weight: 800;
+    color: #000000;
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 32px;
+    white-space: nowrap;
+}
+
+.sign-in .text-wrapper-2 {
+    position: absolute;
+    top: 125px;
+    left: 111px;
+    font-family: "Noto Sans-Regular", Helvetica;
+    font-weight: 400;
+    color: #4285f4;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 32px;
+    white-space: nowrap;
+}
+
+.sign-in .tutorial-text-wrapper {
+    display: flex;
+    margin-left: 32px;
+    width: 280px;
+    height: 158px;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 30px;
+    border: 1px solid;
+    border-color: #000000;
+}
+
+.sign-in .tutorial-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-bottom: -10.00px;
+}
+
+.sign-in .p {
+    position: relative;
+    flex: 1;
+    margin-top: -1.00px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 32px;
+}
+
+.sign-in .grommet-icons-link {
+    margin-left: 295px;
+    width: 44px;
+    height: 44px;
+    margin-top: 22px;
+    aspect-ratio: 1;
+}
+
+.sign-in .bottom-nav-bar {
+    display: flex;
+    width: 375px;
+    height: 62px;
+    position: relative;
+    margin-top: 23px;
+    align-items: center;
+    justify-content: center;
+    gap: 114px;
+    background-color: #e1f0fee6;
+}
+
+.sign-in .tabler-language {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    aspect-ratio: 1;
+}
+
+.sign-in .vector-2 {
+    position: relative;
+    width: 31px;
+    height: 40px;
+}
+
+.sign-in .mdi-account {
+    position: relative;
+    width: 27px;
+    height: 30.5px;
+    aspect-ratio: 1;
+}

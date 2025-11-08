@@ -1,0 +1,9 @@
+/* Center everything in the page */
+body {
+  margin: 0;
+  height: 100vh; /* full screen height */
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  background-color: #f5f5f5; /* light gray background */
+}

@@ -1,50 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recording Page</title>
-  <link rel="stylesheet" href="../../css/globals.css" />
-  <link rel="stylesheet" href="styleguide.css" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="container">
-    <div class="bottom-nav">
-      <img class="logo" src="https://placehold.co/107x59" />
-      <div class="menu">
-        <div class="menu-icon">
-          <div class="icon"></div>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Stop Recording - SignNow</title>
+    <link rel="stylesheet" href="../../css/globals.css" />
+    <link rel="stylesheet" href="../../css/styleguide.css" />
+    <link rel="stylesheet" href="style.css?v=1.0.3" />
+  </head>
+  <body>
+
+    <div class="phone-outer">
+      <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
+        <!-- DYNAMIC ISLAND -->
+        <div class="dynamic-island">
+          <div class="island-content">
+            <div class="camera-hole"></div>
+            <div class="sensor-dot"></div>
+          </div>
         </div>
-      </div>
+        <!-- DYNAMIC ISLAND -->
+        <div class="phone-screen">
+
+    <div class="stop-recording">
+      <header class="nav-bar">
+        <img class="sign-now-circular" src="../../assets/upperLeft_logo.png" alt="SignNow Logo" />
+        <nav class="frame">
+          <button class="material-symbols" aria-label="Open menu">
+            <img class="vector" src="../../assets/material-symbols_menu.svg" alt="" />
+          </button>
+        </nav>
+      </header>
+      <main class="div">
+        <h1 class="recording-in">Recording <br />in Progress</h1>
+        <p id="status-text" style="text-align:center; width:100%;">Listening…</p>
+        <section class="frame-2">
+          <div class="frame-3" role="group" aria-label="Translation direction">
+            <div class="div-wrapper">
+              <span class="text-wrapper">Audio</span>
+            </div>
+            <img class="maki-arrow" src="../../assets/maki_arrow.svg" alt="to" />
+            <div class="div-wrapper">
+              <span class="text-wrapper-2">ASL</span>
+            </div>
+          </div>
+          <div class="frame-4">
+            <div class="stop-wrapper">
+              <button class="stop-button" id="stop-btn">
+                <img class="stop" src="../../assets/stop_recording.png" />
+              </button>
+            </div>
+            <p class="text-wrapper-3">press to stop recording</p>
+          </div>
+        </section>
+      </main>
+      <nav class="bottom-nav-bar" aria-label="Main navigation">
+        <button class="nav-button" aria-label="Change language">
+          <img class="mdi-language" src="../../assets/mdi_language.svg" alt="" />
+        </button>
+        <button class="nav-button" aria-label="Home" id="record-button">
+          <img class="vector-2" src="../../assets/Vector.svg" alt="" />
+        </button>
+        <button class="nav-button" aria-label="Account">
+          <img class="mdi-account" src="../../assets/mdi_account.svg" alt="" />
+        </button>
+      </nav>
     </div>
+    <script type="module">
+      import { startRecording, stopRecordingAndTranscribe } from "../../js/record.js";
 
-    <div class="title">Recording in Progress</div>
+      // ⭐ Start recording as SOON as this page loads
+      window.addEventListener("DOMContentLoaded", async () => {
+          console.log("Page loaded → starting recording...");
 
-    <div class="main-content">
-      <div class="toggle">
-        <div class="button"><span>Audio</span></div>
-        <div class="icon-box"><div class="small-icon"></div></div>
-        <div class="button active"><span>ASL</span></div>
-      </div>
+          const ok = await startRecording();
+          if (!ok) {
+              alert("Microphone not available.");
+              return;
+          }
 
-      <div class="record-section">
-        <div class="record-btn-outer">
-          <div class="record-btn"></div>
-        </div>
-        <div class="record-icon">
-          <div class="record-square"></div>
-        </div>
-      </div>
-    </div>
+          console.log("Recording is running...");
+      });
+    </script>
+    <script type="module">
+      import { startRecording, stopRecordingAndTranscribe } from "../../js/record.js";
 
-    <div class="footer">
-      <div class="footer-bar">
-        <div class="footer-icon"><div class="footer-box"></div></div>
-        <div class="footer-rect"></div>
-        <div class="footer-circle"><div class="footer-inner"></div></div>
-      </div>
-    </div>
-  </div>
-</body>
+      document.getElementById("stop-btn").addEventListener("click", async () => {
+          document.getElementById("status-text").innerText = "Processing...";
+
+          const result = await stopRecordingAndTranscribe();
+
+          console.log("Result:", result);
+
+          localStorage.setItem("transcript", result.text);
+
+          window.location.href = "../video/video.html";
+      });
+    </script>
+    <script type="module">
+      document.getElementById("record-button").addEventListener("click", function () {
+        window.location.href = "../record/record.html";
+      });
+    </script>
+  </body>
 </html>

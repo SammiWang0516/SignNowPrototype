@@ -9,6 +9,7 @@ import requests
 import uvicorn
 import json
 import time
+from transformer_aslg.inference_final import predict_gloss
 from fastapi.responses import JSONResponse
 
 app = FastAPI()
@@ -78,7 +79,7 @@ def get_latest_transcript() -> Path:
     return latest_file
 
 
-def text_to_gloss(plain_text: str) -> str:
+def text_to_gloss_online(plain_text: str) -> str:
     """Convert plain English text into ASL gloss via Perplexity API."""
     api_key = os.getenv("PERPLEXITY_API_KEY")
     if not api_key:
@@ -115,6 +116,13 @@ def text_to_gloss(plain_text: str) -> str:
     gloss = data["choices"][0]["message"]["content"].strip().upper()
     return gloss
 
+def text_to_gloss(plain_text: str) -> str:
+    """Try online API; fall back to local offline model."""
+    try:
+        return text_to_gloss_online(plain_text)
+    except Exception as e:
+        print("⚠️ Perplexity unavailable, using offline gloss model:", e)
+        return predict_gloss(plain_text)
 
 @app.post("/gloss")
 async def generate_gloss():
@@ -135,9 +143,10 @@ async def generate_gloss():
         f.write(gloss)
 
     return {
+        "model_used": "online" if "http" in str(gloss).lower() else "offline",
         "source_transcript": str(latest_file.resolve()),
         "gloss": gloss,
-        "gloss_path": str(gloss_path.resolve())
+        "gloss_path": str(gloss_path.resolve()),
     }
 
 # ========================================
@@ -176,6 +185,9 @@ def map_gloss_to_videos(gloss: str):
         "missing": missing
     }
 
+# ========================================
+# Video Output: Video Database → Output
+# ========================================
 
 @app.post("/gloss/videos")
 async def generate_gloss_videos():

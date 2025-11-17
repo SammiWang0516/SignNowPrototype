@@ -1,42 +1,115 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta charset="utf-8" />
-        <link rel="stylesheet" href="../../css/globals.css" />
-        <link rel="stylesheet" href="styleguide.css" />
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <div class="sign-in">
-            <div class="group">
-                <div class="frame"></div>
-                <div class="material-symbols"><img class="vector" src="../../assets/material-symbols_menu.svg" /></div>
-                <img class="sign-now-PNG-no" src="../../assets/signnowlogo-removebg-preview.png" />
-            </div>
-            <p class="audio-to-ASL-in-an">
-                <span class="text-wrapper">Audio to ASL in an </span> <span class="span">instant</span>
-            </p>
-            <div class="blue-box" id="record-box">
-                <div class="rectangle"></div>
-                <div class="ellipse"></div>
-                <img class="img" src="../../assets/Vector-1.svg" />
-                <div class="div">Ready to Listen</div>
-                <div class="text-wrapper-2">Tap to Record</div>
-            </div>
-            <button id="stop-btn" class="stop-button">Stop Recording</button>
-            <div class="tutorial-text-wrapper">
-                <div class="tutorial-text">
-                    <p class="p" id="transcript-text">Welcome, try saying “Hi, How are you?” and clicking the microphone button to record!</p>
-                </div>
-            </div>
-            <img class="grommet-icons-link" src="../../assets/grommet-icons_link-next.svg" />
-            <div class="bottom-nav-bar">
-                <img class="tabler-language" src="../../assets/mdi_language.svg" />
-                <img class="vector-2" src="../../assets/Vector.svg" />
-                <img class="mdi-account" src="../../assets/mdi_account.svg" />
-            </div>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <meta name="description" content="Real Time Audio to ASL conversion application" />
+    <title>SignNow - Real Time Audio to ASL</title>
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="../../css/globals.css" />
+    <link rel="stylesheet" href="../../css/styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- PHONE OUTER -->
+    <div class="phone-outer">
+      <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
+
+      <!-- DYNAMIC ISLAND -->
+      <div class="dynamic-island">
+        <div class="island-content">
+          <div class="camera-hole"></div>
+          <div class="sensor-dot"></div>
         </div>
-        <script src="../../js/record.js"></script>
-    </body>
+      </div>
+
+      <!-- PHONE SCREEN -->
+      <div class="phone-screen">
+
+        <!-- MAIN CONTENT -->
+        <div class="record-ASL">
+
+          <header class="nav-bar">
+            <img class="sign-now-circular" src="../../assets/upperLeft_logo.png" alt="SignNow Logo" />
+
+            <nav class="frame">
+              <button class="material-symbols" aria-label="Open menu">
+                <img class="vector" src="../../assets/material-symbols_menu.svg" alt="" />
+              </button>
+            </nav>
+          </header>
+
+          <main class="div">
+            <section class="frame-2">
+              <div class="welcome-to-signnow">
+                <h1 class="real-time-audio-to">
+                  <span class="text-wrapper">Real Time</span>
+                  <span class="text-wrapper">&nbsp;</span>
+                  <span class="span">Audio to ASL</span>
+                </h1>
+              </div>
+
+              <div class="audio-to-asl-in-an">
+                <div class="audio-to-ASL-in-an">
+                  <article class="ready-to-listen">
+                    <!-- RECORD BUTTON -->
+                    <button class="microphone" aria-label="Tap to record audio" id="record-box">
+                      <span class="ellipse" aria-hidden="true"></span>
+                      <img class="img" src="../../assets/record.svg" alt="Microphone icon" />
+                    </button>
+
+                    <div class="frame-wrapper">
+                      <div class="frame-3">
+                        <div class="div-wrapper">
+                          <p class="text-wrapper-2">Ready to Listen</p>
+                        </div>
+                        <p class="text-wrapper-3">Tap to Record</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="contents" aria-live="polite" aria-atomic="true"></div>
+              </div>
+            </section>
+
+            <!-- BOTTOM NAV BAR -->
+            <nav class="bottom-nav-bar" aria-label="Main navigation">
+              <button class="nav-button" aria-label="Change language">
+                <img class="mdi-language" src="../../assets/mdi_language.svg" alt="" />
+              </button>
+
+              <button class="nav-button" aria-label="Record audio" id="record-button">
+                <img class="vector-2" src="../../assets/Vector.svg" alt="" />
+              </button>
+
+              <button class="nav-button" aria-label="Account settings">
+                <img class="mdi-account" src="../../assets/mdi_account.svg" alt="" />
+              </button>
+            </nav>
+          </main>
+        </div> <!-- end record-ASL -->
+
+      </div> <!-- end phone-screen -->
+    </div> <!-- end phone-outer -->
+
+    <!-- SCRIPT: microphone record-box logic -->
+    <script>
+      document.getElementById("record-box").addEventListener("click", () => {
+        console.log("Navigating to pause page...");
+        window.location.href = "../record_pause/record_pause.html";
+      });
+    </script>
+
+    <!-- SCRIPT: small record button navigation -->
+    <script>
+      document.getElementById("record-button").addEventListener("click", function () {
+        console.log("Bottom record button clicked");
+        window.location.href = "../record/record.html";
+      });
+    </script>
+
+  </body>
 </html>

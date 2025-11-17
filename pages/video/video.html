@@ -3,48 +3,171 @@
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
-    <title>ASL Gloss Generator</title>
-
-    <!-- External styles -->
+    <title>ASL Translation - Sign Now</title>
+    <meta name="description" content="American Sign Language translation interface for medical questions" />
     <link rel="stylesheet" href="../../css/globals.css" />
-    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="../../css/styleguide.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-    <div class="generating-sign">
-      <img class="rectangle" src="img/rectangle-13.svg" />
-      <div class="text-wrapper">Open Settings</div>
-      <img class="image" 
-           id="video-area"
-           src="../../assets/image 1.png"
-           alt="Video placeholder" 
-      />
 
-      <!-- 🧠 Translation Section (simplified) -->
-      <button id="start-gloss-btn">Start Gloss</button>
-      <div id="gloss-box" placeholder="Your ASL gloss will appear here..."></div>
-
-      <!-- Other Figma-exported UI elements (unchanged) -->
-      <div class="bottom-nav-bar">
-        <div class="tabler-language"></div>
-        <img class="vector" src="" />
-        <img class="mdi-account" src="img/mdi-account.svg" />
-      </div>
-
-      <div class="rectangle-2"></div>
-      <img class="grommet-icons-link" src="../../assets/grommet-icons_link-next.svg" />
-      <div class="frame">
-        <div class="tutorial-text">
-          <div class="welcome-try-saying">Adjust speed above.</div>
+    <div class="phone-outer">
+      <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
+        <!-- DYNAMIC ISLAND -->
+        <div class="dynamic-island">
+          <div class="island-content">
+            <div class="camera-hole"></div>
+            <div class="sensor-dot"></div>
+          </div>
         </div>
-      </div>
+        <!-- DYNAMIC ISLAND -->
+        <div class="phone-screen">
 
-      <img class="material-symbols" src="../../assets/material-symbols_speed-2x.svg" />
-      <img class="img" src="../../assets/material-symbols_speed-1-2.svg" />
+          <div class="ASL-output">
+            <header class="nav-bar">
+              <img class="sign-now-circular" src="../../assets/upperLeft_logo.png" alt="Sign Now Logo" />
+              <nav class="frame">
+                <button class="material-symbols" type="button" aria-label="Open menu">
+                  <img class="vector" src="../../assets/material-symbols_menu.svg" alt="" />
+                </button>
+              </nav>
+            </header>
+            <main class="content-with-next">
+              <section class="translation-screen">
+
+            <div class="marquee-container">
+              <div id="marquee-text" class="marquee-text"></div>
+            </div>
+
+                <div class="div">
+
+                  <div class="image">
+                      <video id="asl-video"
+                            playsinline
+                            webkit-playsinline
+                            preload="auto"
+                            muted
+                            style="width:100%; height:386px; border-radius:16px; background:#000;">
+                      </video>
+                  </div>
+
+                  <div class="video-components" role="toolbar" aria-label="Video controls">
+                    <button class="img" type="button" aria-label="Replay video">
+                      <img src="../../assets/material-symbols_replay.svg" alt="" />
+                    </button>
+                    <div class="video-translation">
+                      <button class="material-symbols-2" type="button" aria-label="Adjust playback speed">
+                        <img src="../../assets/material-symbols_speed.svg" alt="" />
+                      </button>
+                      <button class="img" type="button" aria-label="Copy translation">
+                        <img src="../../assets/solar_copy-bold.svg" alt="" />
+                      </button>
+                      <button class="bi-three-dots" type="button" aria-label="More options">
+                        <img src="../../assets/bi_three-dots.svg" alt="" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </main>
+            <nav class="bottom-nav-bar" aria-label="Main navigation">
+              <button class="img" type="button" aria-label="Change language">
+                <img src="../../assets/mdi_language.svg" alt="" />
+              </button>
+              <button class="vector-2" type="button" aria-label="Home">
+                <img src="../../assets/Vector.svg" alt="" />
+              </button>
+              <button class="mdi-account" type="button" aria-label="Account">
+                <img src="../../assets/mdi_account.svg" alt="" />
+              </button>
+            </nav>
+          </div>
+        </div>
     </div>
+    <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const el = document.getElementById("marquee-text");
+        const container = el.parentElement;
 
-    <!-- JS connector -->
-    <script src="../../js/gloss.js"></script>
+        let text = localStorage.getItem("transcript") || "No transcript available.";
+
+        // Create a very long string (3× repeated) to eliminate visible gaps
+        text = (text + " \u00A0 ").repeat(3);
+
+        el.textContent = text;
+
+        let position = 0;
+        const speed = 1.0;   // ← Adjust for faster/slower scrolling
+
+        function scrollLoop() {
+            position -= speed;
+
+            // When the first half scrolls out, jump forward seamlessly
+            if (Math.abs(position) >= el.scrollWidth / 3) {
+                position = 0;
+            }
+
+            el.style.transform = `translateX(${position}px)`;
+            requestAnimationFrame(scrollLoop);
+        }
+
+        // Start the loop
+        requestAnimationFrame(scrollLoop);
+    });
+    </script>
+    <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+        const videoEl = document.getElementById("asl-video");
+
+        if (!videoEl) {
+            console.error("❗ VIDEO ELEMENT NOT FOUND");
+            return;
+        }
+
+        // 1️⃣ Get transcript
+        const transcript = localStorage.getItem("transcript") || "";
+        if (!transcript) {
+            console.error("❗ No transcript stored");
+            return;
+        }
+
+        // 2️⃣ Generate gloss
+        await fetch("http://127.0.0.1:8000/gloss", { method: "POST" });
+
+        // 3️⃣ Get video mapping
+        const res = await fetch("http://127.0.0.1:8000/gloss/videos", {
+            method: "POST"
+        });
+        const data = await res.json();
+
+        let sequence = data.videos || [];
+
+        // 4️⃣ Skip missing gloss words
+        sequence = sequence.filter(v => v.video_url);
+
+        if (sequence.length === 0) {
+            console.error("❗ No ASL videos available for this gloss");
+            videoEl.poster = "../../assets/no_video.png";  
+            return;
+        }
+
+        let index = 0;
+
+        function playNext() {
+            const clip = sequence[index];
+            console.log("▶️ Playing:", clip.word, clip.video_url);
+
+            videoEl.src = clip.video_url;
+            videoEl.onended = () => {
+                index = (index + 1) % sequence.length;
+                playNext();
+            };
+
+            videoEl.play().catch(err => console.error("play failed", err));
+        }
+
+        playNext();
+    });
+    </script>
   </body>
 </html>

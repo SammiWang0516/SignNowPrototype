@@ -1,135 +1,90 @@
-.frame {
+.homepage {
   display: flex;
   flex-direction: column;
-  width: 413px;
-  height: 800px;
+  height: 852px;
+  width: 393px;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 20px;
   position: relative;
-  background-color: #e1f0fee6;
-  border-radius: 20px;
+  background-color: #e3f1fe;
 }
 
-.frame .div {
-  flex-direction: column;
-  background-color: #e1f0fee6;
-  display: flex;
-  align-items: center;
+.homepage .sign-now-circular {
   position: relative;
-  align-self: stretch;
-  width: 100%;
-  flex: 0 0 auto;
-}
-
-.frame .sign-now-PNG-no {
-  position: relative;
-  align-self: stretch;
-  width: 100%;
-  aspect-ratio: 1.81;
+  width: 180px;    /* or 150px, or whatever size you prefer */
+  height: auto;
+  object-fit: contain;
+  height: 150px;
   object-fit: cover;
 }
 
-.frame .welcome-to-signnow-wrapper {
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 0px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  align-self: stretch;
-  width: 100%;
-  flex: 0 0 auto;
-}
-
-.frame .welcome-to-signnow {
-  position: relative;
-  flex: 1;
-  margin-top: -1.00px;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #0958d9;
-  font-size: 24px;
+.homepage .text-wrapper {
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #1b677a;
+  font-size: 36px;
   text-align: center;
-  letter-spacing: 0;
-  line-height: normal;
+  line-height: 43.2px;
+  margin: 0 auto;       /* centers horizontally */
+  display: block;       /* guarantees centering works fully */
+  width: max-content;   /* keep text tight, predictable */
 }
-
-.frame .text-wrapper {
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #0958d9;
-  font-size: 24px;
-  letter-spacing: 0;
-}
-/* Original CSS should be injected here from globals.css and styleguide.css */
-
-.frame {
+.homepage {
   display: flex;
   flex-direction: column;
-  max-width: 413px;
-  width: 100%;
-  min-height: 800px;
+  min-height: 852px;
   align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 20px;
   position: relative;
-  background-color: #e1f0fee6;
-  border-radius: 20px;
-  margin: 0 auto;
+  background-color: #e3f1fe;
 }
 
-.frame .div {
-  flex-direction: column;
-  background-color: #e1f0fee6;
-  display: flex;
-  align-items: center;
+.homepage .sign-now-circular {
   position: relative;
   align-self: stretch;
   width: 100%;
-  flex: 0 0 auto;
-}
-
-.frame .sign-now-PNG-no {
-  position: relative;
-  align-self: stretch;
-  width: 100%;
-  aspect-ratio: 1.81;
+  max-width: 100%;
+  height: 150px;
   object-fit: cover;
-  display: block;
 }
 
-.frame .welcome-to-signnow-wrapper {
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 0px;
-  display: flex;
-  align-items: center;
+.homepage .text-wrapper {
   position: relative;
-  align-self: stretch;
-  width: 100%;
-  flex: 0 0 auto;
-}
-
-.frame .welcome-to-signnow {
-  position: relative;
-  flex: 1;
-  margin-top: -1.00px;
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #0958d9;
-  font-size: 24px;
+  width: fit-content;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #1b677a;
+  font-size: 36px;
   text-align: center;
   letter-spacing: 0;
-  line-height: normal;
+  line-height: 43.2px;
+  white-space: nowrap;
+  margin: 0;
 }
 
-.frame .text-wrapper {
-  font-family: "Inter-Regular", Helvetica;
-  font-weight: 400;
-  color: #0958d9;
-  font-size: 24px;
-  letter-spacing: 0;
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ececec;
+}
+
+.device-frame {
+  width: 393px;
+  height: 852px;
+  border-radius: 40px;
+  background: white;
+  overflow: hidden;
+
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  border: 10px solid black; /* makes it look like an iPhone */
+}
+
+.phone-screen {
+  cursor: pointer;
 }

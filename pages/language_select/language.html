@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>Select Sign Language</title>
+    <link rel="stylesheet" href="../../css/globals.css" />
+    <link rel="stylesheet" href="../../css/styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="phone-outer">
+      <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
+        <!-- DYNAMIC ISLAND -->
+        <div class="dynamic-island">
+          <div class="island-content">
+            <div class="camera-hole"></div>
+            <div class="sensor-dot"></div>
+          </div>
+        </div>
+        <!-- DYNAMIC ISLAND -->
+        <div class="phone-screen">
+
+            <div class="select-language">
+            <div class="frame">
+                <header class="nav-bar">
+                <img class="sign-now-circular" src="../../assets/upperLeft_logo.png" alt="Sign Now Logo" />
+                <button class="material-symbols-wrapper" type="button" aria-label="Menu">
+                    <div class="material-symbols"><img class="vector" src="../../assets/material-symbols_menu.svg" alt="" /></div>
+                </button>
+                </header>
+                <main class="content">
+                <h1 class="please-select-sign">Please Select <br />Sign Language</h1>
+                <div class="contents">
+                    <nav class="ASL-and-PSL" aria-label="Sign Language Selection">
+
+                        <button class="ASL" type="button" aria-label="Select American Sign Language" id="asl-button">
+                            <img src="../../assets/asl.jpg" alt="ASL Image" class="card-img" />
+                            <span class="div-wrapper"><span class="text-wrapper">ASL</span></span>
+                        </button>
+
+                        <button class="BSL" type="button" aria-label="Select British Sign Language">
+                            <img src="../../assets/bsl.jpg" alt="BSL Image" class="card-img" />
+                            <span class="div-wrapper"><span class="text-wrapper">BSL</span></span>
+                        </button>
+
+                        <button class="PSL" type="button" aria-label="Select Pakistan Sign Language">
+                        <img src="../../assets/psl.jpg" alt="PSL Image" class="card-img" />
+                        <span class="div-wrapper"><span class="text-wrapper">PSL</span></span>
+                        </button>
+
+                    </nav>
+                    <p class="div">Other Languages Coming Soon...</p>
+                </div>
+                </main>
+            </div>
+            <nav class="bottom-nav-bar" aria-label="Main Navigation">
+                <button type="button" aria-label="Language Selection" aria-current="page">
+                <img class="mdi-language" src="../../assets/mdi_language.svg" alt="" />
+                </button>
+                <button type="button" aria-label="Voice Input" id="record-button">
+                <img class="img" src="../../assets/Vector.svg" alt="" />
+                </button>
+                <button type="button" aria-label="Account">
+                <img class="mdi-account" src="../../assets/mdi_account.svg" alt="" />
+                </button>
+            </nav>
+            </div>
+        </div>
+    </div>
+    <script>
+      document.getElementById("asl-button").addEventListener("click", function () {
+        window.location.href = "../record/record.html";
+      });
+      document.getElementById("record-button").addEventListener("click", function () {
+        window.location.href = "../record/record.html";
+      });
+    </script>
+  </body>
+</html>

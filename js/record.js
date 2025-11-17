@@ -1,56 +1,68 @@
-let mediaRecorder;
+let mediaRecorder = null;
 let audioChunks = [];
 
-document.addEventListener("DOMContentLoaded", () => {
-  const recordBox = document.getElementById("record-box");
-  const stopBtn = document.getElementById("stop-btn");
-  const transcriptText = document.getElementById("transcript-text");
-
-  // Start recording
-  recordBox.addEventListener("click", async () => {
+export async function startRecording() {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaRecorder = new MediaRecorder(stream);
-      audioChunks = [];
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
-      mediaRecorder.ondataavailable = (event) => {
-        audioChunks.push(event.data);
-      };
+        // ⭐ store globally so next page can use it
+        window._globalAudioStream = stream;
 
-      mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(audioChunks, { type: "audio/wav" });
-        const formData = new FormData();
-        formData.append("file", audioBlob, "recording.wav");
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
 
-        // Send audio to backend
-        const response = await fetch("http://127.0.0.1:8000/transcribe", {
-          method: "POST",
-          body: formData,
-        });
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
 
-        const data = await response.json();
+        mediaRecorder.start();
+        console.log("🎙 Recording started");
+        return true;
 
-        // ✅ Update the text on your webpage
-        transcriptText.textContent = data.text || "No speech detected.";
-      };
-
-      mediaRecorder.start();
-      transcriptText.textContent = "🎙️ Recording... speak now!";
-      console.log("Recording started...");
-    } catch (error) {
-      console.error("Microphone access error:", error);
-      transcriptText.textContent = "⚠️ Microphone access denied or unavailable.";
+    } catch (err) {
+        console.error("Microphone error:", err);
+        return false;
     }
-  });
+}
 
-  // Stop recording
-  stopBtn.addEventListener("click", () => {
-    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+export async function stopRecordingAndTranscribe() {
+
+    return new Promise((resolve, reject) => {
+
+        // ⭐ Recreate mediaRecorder if page was reloaded
+        if (!mediaRecorder) {
+            const stream = window._globalAudioStream;
+            if (!stream) {
+                reject("No active recording stream");
+                return;
+            }
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+
+            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        }
+
+        mediaRecorder.onstop = async () => {
+            const audioBlob = new Blob(audioChunks, { type: "audio/wav" });
+            const formData = new FormData();
+            formData.append("file", audioBlob, "recording.wav");
+
+            const response = await fetch("http://127.0.0.1:8000/transcribe", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            // release microphone
+            if (mediaRecorder.stream) {
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            }
+            window._globalAudioStream = null;
+
+            resolve(data);
+        };
+
         mediaRecorder.stop();
-        transcriptText.textContent = "Processing audio... ⏳";
-        console.log("Recording stopped.");
-        // 🧠 Release the microphone device:
-        mediaRecorder.stream.getTracks().forEach(track => track.stop());
-    }
-  });
-});
+        console.log("🛑 Recording stopped");
+    });
+}
+

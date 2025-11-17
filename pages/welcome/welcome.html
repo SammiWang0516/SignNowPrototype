@@ -1,20 +1,42 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta charset="utf-8" />
-        <link rel="stylesheet" href="../../css/globals.css" />
-        <link rel="stylesheet" href="styleguide.css" />
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <div class="frame">
-            <div class="div">
-                <img class="sign-now-PNG-no" src="../../assets/signnowlogo-removebg-preview.png" />
-                <div class="welcome-to-signnow-wrapper">
-                    <p class="welcome-to-signnow"><span class="text-wrapper">Welcome to SignNow</span></p>
-                </div>
-            </div>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <meta name="description" content="SignNow - Digital signature solution" />
+    <title>SignNow</title>
+    <link rel="stylesheet" href="../../css/globals.css" />
+    <link rel="stylesheet" href="../../css/styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    
+    <div class="phone-outer">
+      <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
+        <!-- DYNAMIC ISLAND -->
+        <div class="dynamic-island">
+          <div class="island-content">
+            <div class="camera-hole"></div>
+            <div class="sensor-dot"></div>
+          </div>
         </div>
-    </body>
+        <!-- DYNAMIC ISLAND -->
+        <div class="phone-screen" id="welcomeScreen">
+
+          <main class="homepage">
+            <img
+              class="sign-now-circular"
+              src="../../assets/welcome_signNowLogo.png"
+              alt="SignNow circular logo with hand gesture"
+            />
+            <h1 class="text-wrapper">SignNow</h1>
+          </main>
+        </div>
+    </div>
+    <script>
+      document.getElementById("welcomeScreen").addEventListener("click", function () {
+        window.location.href = "../language_select/language.html";
+      });
+    </script>
+  </body>
 </html>

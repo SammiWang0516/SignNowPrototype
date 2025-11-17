@@ -5,16 +5,24 @@ import json
 import math
 import re
 import string
+import os
+import warnings
 from typing import Optional
 
 import torch
 import torch.nn as nn
 
+# hide warnings
+warnings.filterwarnings("ignore")
+
 # ============
 # 0) Paths
 # ============
-VOCAB_JSON = "/Users/chloy/Documents/speech_to_ASL/transformer_aslg_test/results/transformer_model.pt.vocab.json"
-CKPT_PATH  = "/Users/chloy/Documents/speech_to_ASL/transformer_aslg_test/results/transformer_model.pt"
+current_work_directory = os.getcwd()
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+VOCAB_JSON = os.path.join(BASE_DIR, "results", "transformer_model.pt.vocab.json")
+CKPT_PATH = os.path.join(BASE_DIR, "results", "transformer_model.pt")
 
 # ============
 # 1) Load vocabularies

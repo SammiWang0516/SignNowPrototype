@@ -1,0 +1,3 @@
+/transformer_aslg/aslgenv/
+/transformer_aslg/results/*.pt
+*.dylib

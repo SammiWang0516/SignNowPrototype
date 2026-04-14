@@ -4,10 +4,6 @@
   <img src="assets/welcome_signNowLogo.png" alt="SignNow Logo" width="180"/>
 </p>
 
-<p align="center">
-  <img src="assets/iphone-mockup.png" alt="SignNow App on iPhone 15 Pro Max" width="260"/>
-</p>
-
 A real-time audio-to-ASL (American Sign Language) translation application designed for accessibility in healthcare, transportation, and educational settings. SignNow converts spoken English into ASL gloss notation and plays back the corresponding sign language video sequences.
 
 ## What It Does

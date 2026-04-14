@@ -1,5 +1,4 @@
-/transformer_aslg/aslgenv/
-/transformer_aslg/results/*.pt
+transformer_aslg/
 *.dylib
 .venv/
 venv/

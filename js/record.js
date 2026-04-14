@@ -24,10 +24,9 @@ export async function startRecording() {
 }
 
 export async function stopRecordingAndTranscribe() {
-
     return new Promise((resolve, reject) => {
 
-        // ⭐ Recreate mediaRecorder if page was reloaded
+        // ⚠️ Rebuild recorder if page reloaded mid-recording
         if (!mediaRecorder) {
             const stream = window._globalAudioStream;
             if (!stream) {
@@ -45,14 +44,22 @@ export async function stopRecordingAndTranscribe() {
             const formData = new FormData();
             formData.append("file", audioBlob, "recording.wav");
 
-            const response = await fetch("http://127.0.0.1:8000/transcribe", {
+            // 1️⃣ Send audio → backend /transcribe
+            const response = await fetch("https://backend-sammi.ngrok.app/transcribe", {
                 method: "POST",
                 body: formData
             });
 
             const data = await response.json();
 
-            // release microphone
+            // 2️⃣ Save transcript text for translation page
+            if (data.text) {
+                localStorage.setItem("transcript", data.text);
+            } else {
+                localStorage.setItem("transcript", "");
+            }
+
+            // 3️⃣ Release mic
             if (mediaRecorder.stream) {
                 mediaRecorder.stream.getTracks().forEach(t => t.stop());
             }
@@ -65,4 +72,3 @@ export async function stopRecordingAndTranscribe() {
         console.log("🛑 Recording stopped");
     });
 }
-

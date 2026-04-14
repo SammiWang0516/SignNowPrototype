@@ -77,7 +77,7 @@
 
             <!-- BOTTOM NAV BAR -->
             <nav class="bottom-nav-bar" aria-label="Main navigation">
-              <button class="nav-button" aria-label="Change language">
+              <button class="nav-button" aria-label="Change language" id="language-button">
                 <img class="mdi-language" src="../../assets/mdi_language.svg" alt="" />
               </button>
 
@@ -85,7 +85,7 @@
                 <img class="vector-2" src="../../assets/Vector.svg" alt="" />
               </button>
 
-              <button class="nav-button" aria-label="Account settings">
+              <button class="nav-button" aria-label="Account settings" id="history-button">
                 <img class="mdi-account" src="../../assets/mdi_account.svg" alt="" />
               </button>
             </nav>
@@ -103,11 +103,27 @@
       });
     </script>
 
+    <!-- SCRIPT: small language button navigation -->
+    <script>
+      document.getElementById("language-button").addEventListener("click", function () {
+        console.log("Bottom language button clicked");
+        window.location.href = "../language_select/language.html";
+      });
+    </script>
+
     <!-- SCRIPT: small record button navigation -->
     <script>
       document.getElementById("record-button").addEventListener("click", function () {
         console.log("Bottom record button clicked");
         window.location.href = "../record/record.html";
+      });
+    </script>
+
+    <!-- SCRIPT: small history button navigation -->
+    <script>
+      document.getElementById("history-button").addEventListener("click", function () {
+        console.log("Bottom history button clicked");
+        window.location.href = "../history/history.html";
       });
     </script>
 

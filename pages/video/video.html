@@ -1,173 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="utf-8" />
-    <title>ASL Translation - Sign Now</title>
-    <meta name="description" content="American Sign Language translation interface for medical questions" />
-    <link rel="stylesheet" href="../../css/globals.css" />
-    <link rel="stylesheet" href="../../css/styleguide.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <title>ASL Translation - Sign Now</title>
 
-    <div class="phone-outer">
-      <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
-        <!-- DYNAMIC ISLAND -->
-        <div class="dynamic-island">
-          <div class="island-content">
-            <div class="camera-hole"></div>
-            <div class="sensor-dot"></div>
+  <link rel="stylesheet" href="../../css/globals.css" />
+  <link rel="stylesheet" href="../../css/styleguide.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<div class="phone-outer">
+  <img class="phone-frame" src="../../assets/apple-iphone-15-pro-max-2023-medium (1).png" />
+
+  <!-- Dynamic Island -->
+  <div class="dynamic-island">
+    <div class="island-content">
+      <div class="camera-hole"></div>
+      <div class="sensor-dot"></div>
+    </div>
+  </div>
+
+  <div class="phone-screen">
+    <div class="ASL-output">
+
+      <!-- Header -->
+      <header class="nav-bar">
+        <img class="sign-now-circular" src="../../assets/upperLeft_logo.png" />
+        <nav class="frame">
+          <button class="material-symbols" type="button">
+            <img class="vector" src="../../assets/material-symbols_menu.svg" />
+          </button>
+        </nav>
+      </header>
+
+      <!-- Main -->
+      <main class="content-with-next">
+        <section class="translation-screen">
+
+          <div class="marquee-container">
+            <div id="marquee-text" class="marquee-text"></div>
           </div>
-        </div>
-        <!-- DYNAMIC ISLAND -->
-        <div class="phone-screen">
 
-          <div class="ASL-output">
-            <header class="nav-bar">
-              <img class="sign-now-circular" src="../../assets/upperLeft_logo.png" alt="Sign Now Logo" />
-              <nav class="frame">
-                <button class="material-symbols" type="button" aria-label="Open menu">
-                  <img class="vector" src="../../assets/material-symbols_menu.svg" alt="" />
-                </button>
-              </nav>
-            </header>
-            <main class="content-with-next">
-              <section class="translation-screen">
-
-            <div class="marquee-container">
-              <div id="marquee-text" class="marquee-text"></div>
+          <div class="div">
+            <div class="video-box">
+              <video id="asl-video"
+                playsinline
+                preload="auto"
+                muted
+                poster="../../assets/loading.png"
+                style="width:100%; height:386px; border-radius:16px; background:#FFF;">
+              </video>
             </div>
 
-                <div class="div">
+            <div class="video-components">
+              <button class="img" id="replay-btn">
+                <img src="../../assets/material-symbols_replay.svg" />
+              </button>
 
-                  <div class="image">
-                      <video id="asl-video"
-                            playsinline
-                            webkit-playsinline
-                            preload="auto"
-                            muted
-                            style="width:100%; height:386px; border-radius:16px; background:#000;">
-                      </video>
-                  </div>
+              <div class="video-translation">
+                <button class="material-symbols-2" id="speed-btn">
+                  <img src="../../assets/material-symbols_speed.svg" />
+                </button>
+                <button class="img">
+                  <img src="../../assets/solar_copy-bold.svg" />
+                </button>
+                <button class="bi-three-dots">
+                  <img src="../../assets/bi_three-dots.svg" />
+                </button>
+              </div>
+            </div>
 
-                  <div class="video-components" role="toolbar" aria-label="Video controls">
-                    <button class="img" type="button" aria-label="Replay video">
-                      <img src="../../assets/material-symbols_replay.svg" alt="" />
-                    </button>
-                    <div class="video-translation">
-                      <button class="material-symbols-2" type="button" aria-label="Adjust playback speed">
-                        <img src="../../assets/material-symbols_speed.svg" alt="" />
-                      </button>
-                      <button class="img" type="button" aria-label="Copy translation">
-                        <img src="../../assets/solar_copy-bold.svg" alt="" />
-                      </button>
-                      <button class="bi-three-dots" type="button" aria-label="More options">
-                        <img src="../../assets/bi_three-dots.svg" alt="" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </main>
-            <nav class="bottom-nav-bar" aria-label="Main navigation">
-              <button class="img" type="button" aria-label="Change language">
-                <img src="../../assets/mdi_language.svg" alt="" />
-              </button>
-              <button class="vector-2" type="button" aria-label="Home">
-                <img src="../../assets/Vector.svg" alt="" />
-              </button>
-              <button class="mdi-account" type="button" aria-label="Account">
-                <img src="../../assets/mdi_account.svg" alt="" />
-              </button>
-            </nav>
           </div>
-        </div>
+        </section>
+      </main>
+
+      <!-- Nav bottom -->
+      <nav class="bottom-nav-bar">
+        <button class="img" id="language-button"><img src="../../assets/mdi_language.svg" /></button>
+        <button class="vector-2" id="record-button"><img src="../../assets/Vector.svg" /></button>
+        <button class="mdi-account" id="history-button"><img src="../../assets/mdi_account.svg" /></button>
+      </nav>
+
     </div>
-    <script>
-    window.addEventListener("DOMContentLoaded", () => {
-        const el = document.getElementById("marquee-text");
-        const container = el.parentElement;
+  </div>
+</div>
 
-        let text = localStorage.getItem("transcript") || "No transcript available.";
 
-        // Create a very long string (3× repeated) to eliminate visible gaps
-        text = (text + " \u00A0 ").repeat(3);
+<!-- ===========================
+     SCROLLING TEXT
+=========================== -->
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const el = document.getElementById("marquee-text");
+  let t = localStorage.getItem("transcript") || "No transcript available.";
+  el.textContent = (t + " \u00A0 ").repeat(3);
 
-        el.textContent = text;
+  let pos = 0;
+  function loop() {
+    pos -= 1;
+    if (Math.abs(pos) >= el.scrollWidth / 3) pos = 0;
+    el.style.transform = `translateX(${pos}px)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+});
+</script>
 
-        let position = 0;
-        const speed = 1.0;   // ← Adjust for faster/slower scrolling
 
-        function scrollLoop() {
-            position -= speed;
+<!-- ===========================
+     VIDEO PIPELINE (with console logs)
+=========================== -->
+<script>
+let videoSequence = [];
+let currentIndex = 0;
+let currentSpeed = 1.0;
+let player;
 
-            // When the first half scrolls out, jump forward seamlessly
-            if (Math.abs(position) >= el.scrollWidth / 3) {
-                position = 0;
-            }
+window.addEventListener("DOMContentLoaded", async () => {
+  player = document.getElementById("asl-video");
+  console.log("📺 Video player initialized.");
 
-            el.style.transform = `translateX(${position}px)`;
-            requestAnimationFrame(scrollLoop);
-        }
+  // 1️⃣ Get latest transcript text
+  console.log("📄 Fetching latest transcript...");
+  const tRes = await fetch("https://backend-sammi.ngrok.app/transcript/latest");
+  const tData = await tRes.json();
 
-        // Start the loop
-        requestAnimationFrame(scrollLoop);
-    });
-    </script>
-    <script>
-    window.addEventListener("DOMContentLoaded", async () => {
-        const videoEl = document.getElementById("asl-video");
+  if (!tData.text) {
+    console.error("❌ No transcript text found.");
+    return;
+  }
 
-        if (!videoEl) {
-            console.error("❗ VIDEO ELEMENT NOT FOUND");
-            return;
-        }
+  const transcript = tData.text.trim();
+  console.log("📄 Latest transcript:", transcript);
 
-        // 1️⃣ Get transcript
-        const transcript = localStorage.getItem("transcript") || "";
-        if (!transcript) {
-            console.error("❗ No transcript stored");
-            return;
-        }
+  localStorage.setItem("transcript", transcript);
 
-        // 2️⃣ Generate gloss
-        await fetch("http://127.0.0.1:8000/gloss", { method: "POST" });
+  // 2️⃣ Request gloss
+  console.log("🔠 Requesting gloss from backend...");
+  const gRes = await fetch("https://backend-sammi.ngrok.app/gloss", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({text: transcript})
+  });
 
-        // 3️⃣ Get video mapping
-        const res = await fetch("http://127.0.0.1:8000/gloss/videos", {
-            method: "POST"
-        });
-        const data = await res.json();
+  const gData = await gRes.json();
 
-        let sequence = data.videos || [];
+  if (!gData.gloss_filename) {
+    console.error("❌ Gloss generation failed:", gData);
+    return;
+  }
 
-        // 4️⃣ Skip missing gloss words
-        sequence = sequence.filter(v => v.video_url);
+  console.log("🔠 Gloss generated:", gData.gloss);
+  console.log("🗂 Gloss file:", gData.gloss_filename);
 
-        if (sequence.length === 0) {
-            console.error("❗ No ASL videos available for this gloss");
-            videoEl.poster = "../../assets/no_video.png";  
-            return;
-        }
+  // 3️⃣ Request mapped videos
+  console.log("🎬 Requesting mapped videos...");
+  const vRes = await fetch("https://backend-sammi.ngrok.app/gloss/videos", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({gloss_filename: gData.gloss_filename})
+  });
 
-        let index = 0;
+  const vData = await vRes.json();
 
-        function playNext() {
-            const clip = sequence[index];
-            console.log("▶️ Playing:", clip.word, clip.video_url);
+  if (!vData.videos || vData.videos.length === 0) {
+    console.error("❌ No videos returned.");
+    return;
+  }
 
-            videoEl.src = clip.video_url;
-            videoEl.onended = () => {
-                index = (index + 1) % sequence.length;
-                playNext();
-            };
+  videoSequence = vData.videos;
+  console.log(`🎬 Video sequence loaded (${videoSequence.length} videos):`);
+  videoSequence.forEach((v, i) => {
+    console.log(`   ${i + 1}. ${v.word} → ${v.video_url}`);
+  });
 
-            videoEl.play().catch(err => console.error("play failed", err));
-        }
+  // 4️⃣ Play sequence
+  console.log("▶️ Starting playback sequence...");
+  playSequence();
+});
 
-        playNext();
-    });
-    </script>
-  </body>
+function playSequence() {
+  currentIndex = 0;
+  playCurrent();
+}
+
+function playCurrent() {
+  if (currentIndex >= videoSequence.length) {
+    console.log("✔️ Video sequence complete.");
+    return;
+  }
+
+  const current = videoSequence[currentIndex];
+  console.log(`▶️ Playing video ${currentIndex + 1}/${videoSequence.length}: ${current.word}`);
+  console.log("📹 URL:", current.video_url);
+
+  player.removeAttribute("poster");
+  player.src = current.video_url;
+  player.playbackRate = currentSpeed;
+
+  player.play().catch(err => console.error("❌ Play error:", err));
+
+  player.onended = () => {
+    console.log("⏭ Video ended → next...");
+    currentIndex++;
+    playCurrent();
+  };
+}
+
+// Replay
+document.addEventListener("click", e => {
+  if (e.target.closest("#replay-btn")) {
+    console.log(
+      `🔁 Replay clicked — restarting sequence at speed ${currentSpeed}x`
+    );
+    playSequence();
+  }
+});
+</script>
+
+<!-- ===========================
+     SPEED CONTROL
+=========================== -->
+<script>
+const speeds = [1.0, 1.25, 1.5, 2.0, 0.75];
+let idx = 0;
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#speed-btn")) return;
+  idx = (idx + 1) % speeds.length;
+  currentSpeed = speeds[idx];
+  document.getElementById("asl-video").playbackRate = currentSpeed;
+  console.log(
+      `speed at ${currentSpeed}x`
+    );
+});
+</script>
+
+
+<!-- Navigation -->
+<script type="module">
+document.getElementById("record-button").onclick = () =>
+  window.location.href = "../record/record.html";
+
+document.getElementById("history-button").onclick = () =>
+  window.location.href = "../history/history.html";
+
+document.getElementById("language-button").onclick = () =>
+  window.location.href = "../language_select/language.html";
+</script>
+
+</body>
 </html>

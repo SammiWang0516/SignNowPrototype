@@ -1,0 +1,7 @@
+fastapi==0.121.0
+uvicorn==0.34.0
+openai-whisper==20250625
+torch
+requests==2.32.5
+python-multipart==0.0.20
+pydantic==2.12.3

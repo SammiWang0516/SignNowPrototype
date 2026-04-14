@@ -55,26 +55,47 @@
                 </main>
             </div>
             <nav class="bottom-nav-bar" aria-label="Main Navigation">
-                <button type="button" aria-label="Language Selection" aria-current="page">
+                <button type="button" aria-label="Language Selection" aria-current="page" id="language-button">
                 <img class="mdi-language" src="../../assets/mdi_language.svg" alt="" />
                 </button>
                 <button type="button" aria-label="Voice Input" id="record-button">
                 <img class="img" src="../../assets/Vector.svg" alt="" />
                 </button>
-                <button type="button" aria-label="Account">
+                <button type="button" aria-label="Account" id="history-button">
                 <img class="mdi-account" src="../../assets/mdi_account.svg" alt="" />
                 </button>
             </nav>
             </div>
         </div>
     </div>
+
+    <!-- SCRIPT: small record button navigation -->
     <script>
       document.getElementById("asl-button").addEventListener("click", function () {
+        console.log("ASL selected");
         window.location.href = "../record/record.html";
       });
       document.getElementById("record-button").addEventListener("click", function () {
+        console.log("Bottom record button clicked");
         window.location.href = "../record/record.html";
       });
     </script>
+
+    <!-- SCRIPT: small language button navigation -->
+    <script>
+      document.getElementById("language-button").addEventListener("click", function () {
+        console.log("Bottom language button clicked");
+        window.location.href = "../language_select/language.html";
+      });
+    </script>
+
+    <!-- SCRIPT: small history button navigation -->
+    <script>
+      document.getElementById("history-button").addEventListener("click", function () {
+        console.log("Bottom history button clicked");
+        window.location.href = "../history/history.html";
+      });
+    </script>
+
   </body>
 </html>

@@ -4,6 +4,10 @@
   <img src="assets/welcome_signNowLogo.png" alt="SignNow Logo" width="180"/>
 </p>
 
+<p align="center">
+  <img src="assets/iphone-mockup.png" alt="SignNow App on iPhone 15 Pro Max" width="260"/>
+</p>
+
 A real-time audio-to-ASL (American Sign Language) translation application designed for accessibility in healthcare, transportation, and educational settings. SignNow converts spoken English into ASL gloss notation and plays back the corresponding sign language video sequences.
 
 ## What It Does
@@ -48,18 +52,15 @@ SignNowPrototype/
 │   ├── history/                   # Past translation history
 │   └── history_video/             # Replay a saved translation
 ├── assets/                        # Images, icons, SVGs
-├── data/
-│   ├── gloss_map.json             # Gloss word/phrase → video URL mapping (~130 entries)
-│   ├── asl-video-mapping.json     # Alternative mapping file
-│   ├── transcripts/               # Timestamped Whisper transcript files
-│   ├── gloss/                     # Timestamped ASL gloss output files
-│   └── video/                     # Local video file storage
-└── transformer_aslg/
-    ├── inference_final.py         # Offline transformer model + 97 linguistic rules
-    └── results/
-        ├── transformer_model.pt           # Trained model weights (git-ignored)
-        └── transformer_model.pt.vocab.json  # Encoder/decoder vocabularies
+└── data/
+    ├── gloss_map.json             # Gloss word/phrase → video URL mapping (~130 entries)
+    ├── asl-video-mapping.json     # Alternative mapping file
+    ├── transcripts/               # Timestamped Whisper transcript files
+    ├── gloss/                     # Timestamped ASL gloss output files
+    └── video/                     # Local video file storage
 ```
+
+> `transformer_aslg/` (offline ML model) is excluded from the repo via `.gitignore`.
 
 ## API Endpoints
 
@@ -85,8 +86,6 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
-> The trained model weights (`transformer_model.pt`) are git-ignored. Obtain them separately and place them in `transformer_aslg/results/`.
 
 ### Run the server
 
